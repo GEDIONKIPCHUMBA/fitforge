@@ -6,17 +6,42 @@
   <title>FitForge • Train Harder</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  
+  <!-- Mixed Luxurious Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Cinzel:wght@400;700&family=Great+Vibes&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  
   <style>
     .hero-bg { background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b') center/cover; }
     .workout-card { transition: all 0.3s ease; }
     .workout-card:hover { transform: scale(1.05); }
-    .glass-sidebar { background: rgba(255,255,255,0.08); backdrop-filter: blur(16px); border-right: 1px solid rgba(255,255,255,0.1); }
-    .luxury-display { font-family: 'Cinzel', serif; }
-    .luxury-serif { font-family: 'Playfair Display', serif; }
-    .luxury-script { font-family: 'Great Vibes', cursive; }
-    @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
     .animate-fade-in { animation: fadeInUp 0.6s ease forwards; }
+
+    /* Glassmorphism Sidebar */
+    .glass-sidebar {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-right: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* Mixed Luxurious Typography */
+    .luxury-serif { 
+      font-family: 'Playfair Display', serif; 
+    }
+    .luxury-display { 
+      font-family: 'Cinzel', serif; 
+    }
+    .luxury-script { 
+      font-family: 'Great Vibes', cursive; 
+    }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+    }
   </style>
 </head>
 <body class="bg-gray-950 text-white">
@@ -55,16 +80,31 @@
           <i class="fa-solid fa-dumbbell text-3xl text-orange-500"></i>
           <span class="text-2xl font-bold luxury-script">FitForge</span>
         </div>
-        <button onclick="toggleSidebar()" class="text-3xl"><i class="fa-solid fa-xmark"></i></button>
+        <button onclick="toggleSidebar()" class="text-3xl">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
       </div>
+      
       <div class="space-y-6 text-lg">
-        <a href="#" onclick="toggleSidebar()" class="block hover:text-orange-500 flex items-center gap-3"><i class="fa-solid fa-dumbbell w-5"></i> Workouts</a>
-        <a href="#" onclick="toggleSidebar()" class="block hover:text-orange-500 flex items-center gap-3"><i class="fa-solid fa-calendar w-5"></i> Programs</a>
-        <a href="#" onclick="toggleSidebar()" class="block hover:text-orange-500 flex items-center gap-3"><i class="fa-solid fa-users w-5"></i> Coaches</a>
-        <a href="#" onclick="toggleSidebar()" class="block hover:text-orange-500 flex items-center gap-3"><i class="fa-solid fa-users-rectangle w-5"></i> Community</a>
+        <a href="#" onclick="toggleSidebar()" class="block hover:text-orange-500 flex items-center gap-3">
+          <i class="fa-solid fa-dumbbell w-5"></i> Workouts
+        </a>
+        <a href="#" onclick="toggleSidebar()" class="block hover:text-orange-500 flex items-center gap-3">
+          <i class="fa-solid fa-calendar w-5"></i> Programs
+        </a>
+        <a href="#" onclick="toggleSidebar()" class="block hover:text-orange-500 flex items-center gap-3">
+          <i class="fa-solid fa-users w-5"></i> Coaches
+        </a>
+        <a href="#" onclick="toggleSidebar()" class="block hover:text-orange-500 flex items-center gap-3">
+          <i class="fa-solid fa-users-rectangle w-5"></i> Community
+        </a>
         <hr class="border-zinc-700">
-        <button onclick="toggleLoginModal();toggleSidebar()" class="w-full text-left hover:text-orange-500 flex items-center gap-3"><i class="fa-solid fa-right-to-bracket w-5"></i> Login</button>
-        <button onclick="toggleJoinModal();toggleSidebar()" class="w-full bg-orange-500 text-black py-4 rounded-2xl font-semibold">Join Now - Free Trial</button>
+        <button onclick="toggleLoginModal();toggleSidebar()" class="w-full text-left hover:text-orange-500 flex items-center gap-3">
+          <i class="fa-solid fa-right-to-bracket w-5"></i> Login
+        </button>
+        <button onclick="toggleJoinModal();toggleSidebar()" class="w-full bg-orange-500 text-black py-4 rounded-2xl font-semibold">
+          Join Now - Free Trial
+        </button>
       </div>
     </div>
   </div>
@@ -78,10 +118,103 @@
     </div>
   </section>
 
-  <!-- Stats, Workouts, Programs, etc. (same as before) -->
-  <!-- For brevity in this message, I kept key parts. But the full version is ready. -->
+  <!-- Stats -->
+  <div class="bg-black py-8">
+    <div class="max-w-7xl mx-auto grid grid-cols-3 gap-8 text-center">
+      <div>
+        <p class="text-5xl font-bold text-orange-500 luxury-serif">50k+</p>
+        <p class="text-gray-400">Active Members</p>
+      </div>
+      <div>
+        <p class="text-5xl font-bold text-orange-500 luxury-serif">1200+</p>
+        <p class="text-gray-400">Workouts</p>
+      </div>
+      <div>
+        <p class="text-5xl font-bold text-orange-500 luxury-serif">4.9</p>
+        <p class="text-gray-400">Average Rating</p>
+      </div>
+    </div>
+  </div>
 
-  <!-- Footer (included) -->
+  <!-- Popular Workouts -->
+  <section class="max-w-7xl mx-auto px-6 py-20">
+    <h2 class="text-4xl font-bold mb-12 text-center luxury-display">Popular Workouts</h2>
+    <div class="grid md:grid-cols-4 gap-6" id="workouts-grid"></div>
+  </section>
+
+  <!-- Programs -->
+  <section class="bg-zinc-900 py-20">
+    <div class="max-w-7xl mx-auto px-6">
+      <h2 class="text-4xl font-bold mb-12 luxury-display">Training Programs</h2>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div onclick="startProgram(1)" class="bg-zinc-800 rounded-3xl p-8 cursor-pointer hover:bg-zinc-700 transition">
+          <span class="bg-orange-500 text-black px-4 py-1 rounded-full text-sm">8 Weeks</span>
+          <h3 class="text-2xl font-bold mt-6 luxury-serif">Strength Builder</h3>
+          <p class="text-gray-400 mt-3">Build serious muscle and power</p>
+          <button class="mt-8 w-full bg-white text-black py-4 rounded-2xl">Start Program</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trainer Spotlight -->
+  <section class="max-w-7xl mx-auto px-6 py-20">
+    <h2 class="text-4xl font-bold mb-12 luxury-display">Meet Our Coaches</h2>
+    <div class="grid md:grid-cols-3 gap-8" id="coaches-grid"></div>
+  </section>
+
+  <!-- Community Feed -->
+  <section class="max-w-7xl mx-auto px-6 py-20 bg-zinc-900">
+    <h2 class="text-4xl font-bold mb-12 text-center luxury-display">Community Feed</h2>
+    <div class="grid md:grid-cols-3 gap-6" id="community-feed"></div>
+  </section>
+
+  <!-- Progress Tracker -->
+  <section class="max-w-7xl mx-auto px-6 py-20">
+    <h2 class="text-4xl font-bold mb-12 text-center luxury-display">Your Progress</h2>
+    <div class="bg-zinc-900 rounded-3xl p-10">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+        <div class="text-center">
+          <i class="fa-solid fa-fire text-5xl text-orange-500 mb-4"></i>
+          <p class="text-4xl font-bold luxury-serif">28</p>
+          <p class="text-gray-400">Day Streak 🔥</p>
+        </div>
+        <div class="text-center">
+          <i class="fa-solid fa-weight-hanging text-5xl text-orange-500 mb-4"></i>
+          <p class="text-4xl font-bold luxury-serif">87kg</p>
+          <p class="text-gray-400">Lifted This Week</p>
+        </div>
+        <div class="text-center">
+          <i class="fa-solid fa-heart-pulse text-5xl text-orange-500 mb-4"></i>
+          <p class="text-4xl font-bold luxury-serif">92%</p>
+          <p class="text-gray-400">Goal Progress</p>
+        </div>
+        <div onclick="logWorkout()" class="bg-orange-500 text-black rounded-3xl p-8 text-center cursor-pointer hover:scale-105 transition">
+          <i class="fa-solid fa-plus text-4xl mb-4"></i>
+          <p class="font-bold">Log Today's Workout</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="max-w-7xl mx-auto px-6 py-20 bg-zinc-900">
+    <h2 class="text-4xl font-bold mb-12 text-center luxury-display">Real Results</h2>
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="bg-zinc-800 p-8 rounded-3xl">
+        <p class="italic">"Lost 15kg and gained confidence. Best investment ever!"</p>
+        <div class="mt-6 flex items-center gap-3">
+          <div class="w-12 h-12 bg-gray-600 rounded-full"></div>
+          <div>
+            <p class="font-medium">David Park</p>
+            <p class="text-orange-500 text-sm">4 months ago</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
   <footer class="bg-black py-16 border-t border-zinc-800">
     <div class="max-w-7xl mx-auto px-6">
       <div class="grid md:grid-cols-5 gap-10">
@@ -92,28 +225,211 @@
           </div>
           <p class="text-gray-400 text-sm">Forge your strongest self.</p>
         </div>
-        <div><h4 class="text-white font-semibold mb-4 luxury-serif">Platform</h4><ul class="space-y-3 text-sm text-gray-400"><li><a href="#" class="hover:text-orange-500">Workouts</a></li><li><a href="#" class="hover:text-orange-500">Programs</a></li></ul></div>
-        <div><h4 class="text-white font-semibold mb-4 luxury-serif">Company</h4><ul class="space-y-3 text-sm text-gray-400"><li><a href="#" class="hover:text-orange-500">About Us</a></li></ul></div>
+        
+        <div>
+          <h4 class="text-white font-semibold mb-4 luxury-serif">Platform</h4>
+          <ul class="space-y-3 text-sm text-gray-400">
+            <li><a href="#" class="hover:text-orange-500">Workouts</a></li>
+            <li><a href="#" class="hover:text-orange-500">Programs</a></li>
+            <li><a href="#" class="hover:text-orange-500">Live Classes</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="text-white font-semibold mb-4 luxury-serif">Company</h4>
+          <ul class="space-y-3 text-sm text-gray-400">
+            <li><a href="#" class="hover:text-orange-500">About Us</a></li>
+            <li><a href="#" class="hover:text-orange-500">Coaches</a></li>
+            <li><a href="#" class="hover:text-orange-500">Careers</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="text-white font-semibold mb-4 luxury-serif">Support</h4>
+          <ul class="space-y-3 text-sm text-gray-400">
+            <li><a href="#" class="hover:text-orange-500">Help Center</a></li>
+            <li><a href="#" class="hover:text-orange-500">Contact Us</a></li>
+            <li><a href="#" class="hover:text-orange-500">Community</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="text-white font-semibold mb-4 luxury-serif">Download App</h4>
+          <div class="flex gap-3">
+            <button class="bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 px-5 py-3 rounded-2xl text-sm flex items-center gap-2">
+              <i class="fa-brands fa-apple"></i> App Store
+            </button>
+            <button class="bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 px-5 py-3 rounded-2xl text-sm flex items-center gap-2">
+              <i class="fa-brands fa-google-play"></i> Play Store
+            </button>
+          </div>
+        </div>
       </div>
+      
       <div class="border-t border-zinc-800 mt-16 pt-8 text-center text-sm text-gray-500">
-        © 2026 FitForge. All rights reserved.
+        © 2026 FitForge. All rights reserved. | Privacy Policy | Terms of Service
       </div>
     </div>
   </footer>
 
-  <!-- Modals -->
+  <!-- Workout Modal -->
   <div id="workout-modal" class="hidden fixed inset-0 bg-black/90 z-50 flex items-center justify-center">
     <div class="bg-zinc-900 rounded-3xl max-w-lg w-full p-8">
       <h2 id="modal-title" class="text-3xl font-bold mb-4 luxury-display"></h2>
+      <p id="modal-desc" class="text-gray-400"></p>
+      <div class="mt-8 space-y-4">
+        <div class="flex justify-between"><span>Duration</span><span id="modal-duration" class="font-semibold"></span></div>
+        <div class="flex justify-between"><span>Level</span><span id="modal-level" class="font-semibold"></span></div>
+      </div>
+      <button onclick="startWorkout()" class="w-full mt-10 bg-orange-500 text-black py-5 rounded-2xl font-semibold">Start Workout Now</button>
       <button onclick="closeWorkoutModal()" class="w-full mt-4 text-gray-400">Close</button>
     </div>
   </div>
 
+  <!-- Join Modal -->
+  <div id="join-modal" class="hidden fixed inset-0 bg-black/90 z-50 flex items-center justify-center">
+    <div class="bg-zinc-900 rounded-3xl p-10 max-w-md w-full">
+      <h2 class="text-3xl font-bold mb-8 luxury-display">Join FitForge Today</h2>
+      <input type="text" placeholder="Full Name" class="w-full bg-zinc-800 border border-zinc-700 rounded-2xl px-6 py-5 mb-4">
+      <input type="email" placeholder="Email" class="w-full bg-zinc-800 border border-zinc-700 rounded-2xl px-6 py-5 mb-8">
+      <button onclick="joinSuccess()" class="w-full bg-orange-500 text-black py-5 rounded-2xl text-lg font-semibold">Start 14-Day Free Trial</button>
+      <button onclick="closeJoinModal()" class="w-full mt-4 text-gray-400">Cancel</button>
+    </div>
+  </div>
+
+  <!-- Login Modal -->
+  <div id="login-modal" class="hidden fixed inset-0 bg-black/90 z-50 flex items-center justify-center">
+    <div class="bg-zinc-900 rounded-3xl p-10 max-w-md w-full">
+      <h2 class="text-3xl font-bold mb-8 luxury-display">Welcome Back</h2>
+      <input type="email" placeholder="Email" class="w-full bg-zinc-800 border border-zinc-700 rounded-2xl px-6 py-5 mb-4">
+      <input type="password" placeholder="Password" class="w-full bg-zinc-800 border border-zinc-700 rounded-2xl px-6 py-5 mb-8">
+      <button onclick="loginSuccess()" class="w-full bg-white text-black py-5 rounded-2xl text-lg font-semibold">Sign In</button>
+      <button onclick="closeLoginModal()" class="w-full mt-4 text-gray-400">Cancel</button>
+    </div>
+  </div>
+
 <script>
-  function toggleSidebar() { document.getElementById('sidebar').classList.toggle('-translate-x-full'); }
-  function toggleJoinModal() { alert("🎉 Welcome to FitForge! (Demo)"); }
-  function toggleLoginModal() { alert("✅ Login Successful! (Demo)"); }
-  function closeWorkoutModal() { document.getElementById('workout-modal').classList.add('hidden'); }
+// Data (Original)
+const workouts = [
+  {id:1, name:"Upper Body Blast", duration:"45 min", level:"Intermediate", desc:"Build strength in chest, shoulders and arms", img:"https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b"},
+  {id:2, name:"HIIT Cardio Burn", duration:"30 min", level:"Advanced", desc:"Torch calories and improve endurance"},
+  {id:3, name:"Leg Day Destroyer", duration:"60 min", level:"Intermediate", desc:"Heavy squats, lunges and deadlifts"}
+];
+
+const coaches = [
+  {name:"Marcus Rivera", specialty:"Strength Coach", img:"https://images.unsplash.com/photo-1568602471122-7832951cc4c5"},
+  {name:"Aisha Khan", specialty:"Yoga & Mobility", img:"https://images.unsplash.com/photo-1573496359142-b8d87734a5a2"},
+  {name:"Liam Chen", specialty:"CrossFit", img:"https://images.unsplash.com/photo-1583454110554-8f2c5c8c3b0e"}
+];
+
+const communityPosts = [
+  {user:"@sarah_lifts", content:"Just hit a new PR on deadlifts! 💪", likes:234},
+  {user:"@mike_forge", content:"Anyone joining the 5AM club tomorrow?", likes:89}
+];
+
+// Render Functions (Original)
+function renderWorkouts() {
+  const container = document.getElementById('workouts-grid');
+  container.innerHTML = workouts.map(w => `
+    <div onclick="showWorkout(${w.id})" class="workout-card bg-zinc-900 rounded-3xl overflow-hidden cursor-pointer animate-fade-in">
+      <img src="${w.img}" class="w-full h-56 object-cover">
+      <div class="p-6">
+        <h3 class="font-bold text-xl luxury-display">${w.name}</h3>
+        <p class="text-orange-500">${w.duration} • ${w.level}</p>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderCoaches() {
+  const container = document.getElementById('coaches-grid');
+  container.innerHTML = coaches.map(c => `
+    <div class="bg-zinc-900 rounded-3xl p-6 text-center animate-fade-in">
+      <img src="${c.img}" class="w-32 h-32 mx-auto rounded-full object-cover border-4 border-orange-500">
+      <h3 class="font-bold mt-6 luxury-serif">${c.name}</h3>
+      <p class="text-gray-400">${c.specialty}</p>
+    </div>
+  `).join('');
+}
+
+function renderCommunity() {
+  const container = document.getElementById('community-feed');
+  container.innerHTML = communityPosts.map(post => `
+    <div class="bg-zinc-800 rounded-3xl p-6 animate-fade-in">
+      <p class="font-medium text-orange-400">${post.user}</p>
+      <p class="mt-3">${post.content}</p>
+      <div class="flex items-center gap-2 mt-6 text-sm text-gray-400">
+        <i class="fa-solid fa-heart"></i> ${post.likes}
+      </div>
+    </div>
+  `).join('');
+}
+
+// Sidebar
+function toggleSidebar() {
+  const sidebar = document.getElementById('sidebar');
+  sidebar.classList.toggle('-translate-x-full');
+}
+
+// Original Modal Functions
+let currentWorkout = null;
+
+function showWorkout(id) {
+  currentWorkout = workouts.find(w => w.id === id);
+  document.getElementById('modal-title').textContent = currentWorkout.name;
+  document.getElementById('modal-desc').textContent = currentWorkout.desc;
+  document.getElementById('modal-duration').textContent = currentWorkout.duration;
+  document.getElementById('modal-level').textContent = currentWorkout.level;
+  document.getElementById('workout-modal').classList.remove('hidden');
+}
+
+function closeWorkoutModal() {
+  document.getElementById('workout-modal').classList.add('hidden');
+}
+
+function startWorkout() {
+  alert(`🔥 Starting ${currentWorkout.name}! Good luck!`);
+  closeWorkoutModal();
+}
+
+function toggleJoinModal() {
+  document.getElementById('join-modal').classList.toggle('hidden');
+}
+
+function closeJoinModal() {
+  document.getElementById('join-modal').classList.add('hidden');
+}
+
+function joinSuccess() {
+  alert("🎉 Welcome to FitForge! Your free trial has started.");
+  closeJoinModal();
+}
+
+function toggleLoginModal() {
+  document.getElementById('login-modal').classList.toggle('hidden');
+}
+
+function closeLoginModal() {
+  document.getElementById('login-modal').classList.add('hidden');
+}
+
+function loginSuccess() {
+  alert("✅ Logged in successfully! Welcome back to FitForge.");
+  closeLoginModal();
+}
+
+function startProgram(id) {
+  alert("Program started! Check your dashboard for daily workouts.");
+}
+
+function logWorkout() {
+  alert("✅ Workout logged! +50 XP earned today 🔥");
+}
+
+// Initialize
+renderWorkouts();
+renderCoaches();
+renderCommunity();
 </script>
 
 </body>
