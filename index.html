@@ -57,7 +57,7 @@
         <span class="text-2xl font-bold luxury-script">FitForge</span>
       </div>
       
-      <div class="hidden md:flex gap-6 text-sm font-medium">
+      <div class="hidden md:flex gap-8 text-sm font-medium">
         <button onclick="showSection('home')" class="nav-link hover:text-orange-500 pb-1" data-section="home">Home</button>
         <button onclick="showSection('workouts')" class="nav-link hover:text-orange-500 pb-1" data-section="workouts">Workouts</button>
         <button onclick="showSection('programs')" class="nav-link hover:text-orange-500 pb-1" data-section="programs">Programs</button>
@@ -99,91 +99,73 @@
         <button onclick="showSection('progress');toggleSidebar()" class="block w-full text-left hover:text-orange-500">Progress</button>
         <button onclick="showSection('profile');toggleSidebar()" class="block w-full text-left hover:text-orange-500">Profile</button>
         <hr class="border-zinc-700">
-        <div id="sidebar-auth">
+        <div id="mobile-auth">
           <button onclick="openModal('login-modal');toggleSidebar()" class="block w-full text-left hover:text-orange-500 mb-3">Login</button>
           <button onclick="openModal('join-modal');toggleSidebar()" class="w-full bg-orange-500 text-black py-3 rounded-2xl font-semibold">Join Now</button>
         </div>
-        <div id="sidebar-user" style="display:none;">
-          <p class="text-orange-400 mb-2" id="sidebar-username"></p>
-          <button onclick="logout();toggleSidebar()" class="text-sm text-gray-400">Logout</button>
+        <div id="mobile-user" style="display:none;">
+          <p class="text-sm text-gray-400 mb-2" id="mobile-username"></p>
+          <button onclick="logout();toggleSidebar()" class="text-orange-500">Logout</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Toast -->
-  <div id="toast" class="toast"></div>
-
-  <!-- ==================== SECTIONS ==================== -->
-
-  <!-- HOME -->
-  <section id="section-home" class="section active">
-    <div class="hero-bg h-[85vh] flex items-center">
+  <!-- ==================== HOME SECTION ==================== -->
+  <div id="section-home" class="section active">
+    <section class="hero-bg h-[85vh] flex items-center">
       <div class="max-w-7xl mx-auto px-6 text-center">
-        <h1 class="text-5xl md:text-7xl font-bold mb-6 luxury-display leading-tight">FORGE YOUR<br>STRONGEST SELF</h1>
-        <p class="text-lg md:text-xl max-w-xl mx-auto mb-10 text-gray-200">World-class workouts, expert coaches, and a community that pushes you further.</p>
+        <h1 class="text-5xl md:text-7xl font-bold mb-6 luxury-display">FORGE YOUR<br>STRONGEST SELF</h1>
+        <p class="text-xl max-w-xl mx-auto mb-10 text-gray-200">World-class workouts, expert coaches, and a community that pushes you further.</p>
         <button onclick="showSection('workouts')" class="bg-orange-500 text-black font-semibold text-lg px-10 py-4 rounded-3xl hover:scale-105 transition">Start Training</button>
       </div>
-    </div>
+    </section>
 
     <div class="bg-black py-10">
-      <div class="max-w-7xl mx-auto grid grid-cols-3 gap-6 text-center">
+      <div class="max-w-7xl mx-auto grid grid-cols-3 gap-8 text-center">
         <div>
           <p class="text-4xl md:text-5xl font-bold text-orange-500 luxury-serif">50k+</p>
-          <p class="text-gray-400 text-sm mt-1">Active Members</p>
+          <p class="text-gray-400 text-sm">Active Members</p>
         </div>
         <div>
           <p class="text-4xl md:text-5xl font-bold text-orange-500 luxury-serif">1200+</p>
-          <p class="text-gray-400 text-sm mt-1">Workouts</p>
+          <p class="text-gray-400 text-sm">Workouts</p>
         </div>
         <div>
           <p class="text-4xl md:text-5xl font-bold text-orange-500 luxury-serif">4.9</p>
-          <p class="text-gray-400 text-sm mt-1">Average Rating</p>
+          <p class="text-gray-400 text-sm">Average Rating</p>
         </div>
       </div>
     </div>
 
-    <div class="max-w-7xl mx-auto px-6 py-16">
-      <h2 class="text-3xl md:text-4xl font-bold mb-10 text-center luxury-display">Meet Our Coaches</h2>
+    <!-- Coaches preview -->
+    <section class="max-w-7xl mx-auto px-6 py-16">
+      <h2 class="text-3xl font-bold mb-10 text-center luxury-display">Meet Our Coaches</h2>
       <div class="grid md:grid-cols-3 gap-8" id="home-coaches"></div>
-    </div>
+    </section>
+  </div>
 
-    <div class="bg-zinc-900 py-16">
-      <div class="max-w-7xl mx-auto px-6 text-center">
-        <h2 class="text-3xl md:text-4xl font-bold mb-6 luxury-display">Real Results</h2>
-        <div class="max-w-2xl mx-auto bg-zinc-800 p-8 rounded-3xl">
-          <p class="italic text-lg">"Lost 15kg and gained confidence. Best investment ever!"</p>
-          <div class="mt-6 flex items-center justify-center gap-3">
-            <div class="w-12 h-12 bg-gray-600 rounded-full"></div>
-            <div class="text-left">
-              <p class="font-medium">David Park</p>
-              <p class="text-orange-500 text-sm">4 months ago</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- WORKOUTS -->
-  <section id="section-workouts" class="section">
-    <div class="max-w-7xl mx-auto px-6 py-12">
-      <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-10">
-        <h2 class="text-3xl md:text-4xl font-bold luxury-display">Popular Workouts</h2>
+  <!-- ==================== WORKOUTS SECTION ==================== -->
+  <div id="section-workouts" class="section">
+    <section class="max-w-7xl mx-auto px-6 py-16">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-10 gap-4">
+        <h2 class="text-3xl font-bold luxury-display">Popular Workouts</h2>
         <button onclick="openModal('log-workout-modal')" class="bg-orange-500 text-black px-6 py-3 rounded-2xl font-semibold flex items-center gap-2">
           <i class="fa-solid fa-plus"></i> Log Workout
         </button>
       </div>
-      <div class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6" id="workouts-grid"></div>
+      <div class="grid md:grid-cols-3 gap-6" id="workouts-grid"></div>
 
+      <!-- AI Generator -->
       <div class="mt-16 bg-zinc-900 rounded-3xl p-8 border border-zinc-800">
-        <h3 class="text-2xl font-bold mb-6 luxury-display">AI Workout Generator</h3>
+        <h3 class="text-2xl font-bold luxury-display mb-4"><i class="fa-solid fa-robot text-orange-500 mr-2"></i> AI Workout Generator</h3>
+        <p class="text-gray-400 mb-6">Describe your goal and equipment — get a custom plan instantly (demo mode).</p>
         <div class="grid md:grid-cols-3 gap-4 mb-6">
           <select id="ai-goal" class="bg-zinc-800 border border-zinc-700 rounded-2xl px-4 py-3">
             <option value="strength">Build Strength</option>
-            <option value="hypertrophy">Muscle Growth</option>
             <option value="fatloss">Fat Loss</option>
             <option value="endurance">Endurance</option>
+            <option value="mobility">Mobility</option>
           </select>
           <select id="ai-level" class="bg-zinc-800 border border-zinc-700 rounded-2xl px-4 py-3">
             <option value="beginner">Beginner</option>
@@ -191,49 +173,44 @@
             <option value="advanced">Advanced</option>
           </select>
           <select id="ai-equipment" class="bg-zinc-800 border border-zinc-700 rounded-2xl px-4 py-3">
-            <option value="full">Full Gym</option>
-            <option value="home">Home / Dumbbells</option>
-            <option value="bodyweight">Bodyweight Only</option>
+            <option value="gym">Full Gym</option>
+            <option value="home">Home / Bodyweight</option>
+            <option value="dumbbells">Dumbbells Only</option>
           </select>
         </div>
         <button onclick="generateAIWorkout()" class="bg-orange-500 text-black px-8 py-3 rounded-2xl font-semibold">Generate Plan</button>
-        <div id="ai-result" class="mt-8 hidden bg-zinc-800 rounded-2xl p-6"></div>
+        <div id="ai-result" class="mt-6 hidden bg-zinc-800 rounded-2xl p-6"></div>
       </div>
-    </div>
-  </section>
+    </section>
+  </div>
 
-  <!-- PROGRAMS -->
-  <section id="section-programs" class="section">
-    <div class="max-w-7xl mx-auto px-6 py-12">
-      <h2 class="text-3xl md:text-4xl font-bold mb-10 luxury-display">Training Programs</h2>
+  <!-- ==================== PROGRAMS SECTION ==================== -->
+  <div id="section-programs" class="section">
+    <section class="max-w-7xl mx-auto px-6 py-16">
+      <h2 class="text-3xl font-bold mb-10 luxury-display">Training Programs</h2>
       <div class="grid md:grid-cols-3 gap-8" id="programs-grid"></div>
-    </div>
-  </section>
+    </section>
+  </div>
 
-  <!-- COMMUNITY -->
-  <section id="section-community" class="section">
-    <div class="max-w-7xl mx-auto px-6 py-12">
-      <h2 class="text-3xl md:text-4xl font-bold mb-8 luxury-display">Community Feed</h2>
+  <!-- ==================== COMMUNITY SECTION ==================== -->
+  <div id="section-community" class="section">
+    <section class="max-w-7xl mx-auto px-6 py-16">
+      <h2 class="text-3xl font-bold mb-8 luxury-display">Community Feed</h2>
       
-      <div class="bg-zinc-900 rounded-3xl p-6 mb-8 border border-zinc-800">
-        <textarea id="new-post" rows="3" placeholder="Share a PR, ask a question, or motivate the crew..." class="w-full bg-zinc-800 border border-zinc-700 rounded-2xl px-5 py-4 mb-4 resize-none"></textarea>
-        <button onclick="addPost()" class="bg-orange-500 text-black px-6 py-2.5 rounded-2xl font-semibold">Post</button>
+      <div class="bg-zinc-900 rounded-3xl p-6 mb-10 border border-zinc-800">
+        <textarea id="new-post-content" rows="3" placeholder="Share a PR, tip, or motivation..." class="w-full bg-zinc-800 border border-zinc-700 rounded-2xl px-5 py-4 mb-4 resize-none focus:outline-none focus:border-orange-500"></textarea>
+        <button onclick="addCommunityPost()" class="bg-orange-500 text-black px-6 py-3 rounded-2xl font-semibold">Post</button>
       </div>
 
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="community-feed"></div>
-    </div>
-  </section>
+      <div class="grid md:grid-cols-2 gap-6" id="community-feed"></div>
+    </section>
+  </div>
 
-  <!-- PROGRESS -->
-  <section id="section-progress" class="section">
-    <div class="max-w-7xl mx-auto px-6 py-12">
-      <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-10">
-        <h2 class="text-3xl md:text-4xl font-bold luxury-display">Your Progress</h2>
-        <button onclick="openModal('log-workout-modal')" class="bg-orange-500 text-black px-6 py-3 rounded-2xl font-semibold flex items-center gap-2">
-          <i class="fa-solid fa-plus"></i> Log Workout
-        </button>
-      </div>
-
+  <!-- ==================== PROGRESS SECTION ==================== -->
+  <div id="section-progress" class="section">
+    <section class="max-w-7xl mx-auto px-6 py-16">
+      <h2 class="text-3xl font-bold mb-10 luxury-display">Your Progress</h2>
+      
       <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-12">
         <div class="bg-zinc-900 rounded-3xl p-6 text-center border border-zinc-800">
           <i class="fa-solid fa-fire text-4xl text-orange-500 mb-3"></i>
@@ -243,7 +220,7 @@
         <div class="bg-zinc-900 rounded-3xl p-6 text-center border border-zinc-800">
           <i class="fa-solid fa-weight-hanging text-4xl text-orange-500 mb-3"></i>
           <p class="text-3xl font-bold luxury-serif" id="stat-volume">0</p>
-          <p class="text-gray-400 text-sm">Total Volume (kg)</p>
+          <p class="text-gray-400 text-sm">kg Lifted (Total)</p>
         </div>
         <div class="bg-zinc-900 rounded-3xl p-6 text-center border border-zinc-800">
           <i class="fa-solid fa-dumbbell text-4xl text-orange-500 mb-3"></i>
@@ -257,75 +234,65 @@
         </div>
       </div>
 
-      <div class="bg-zinc-900 rounded-3xl p-6 mb-10 border border-zinc-800">
-        <h3 class="text-xl font-bold mb-4 luxury-serif">Weekly Volume</h3>
-        <canvas id="volumeChart" height="200"></canvas>
-      </div>
-
-      <h3 class="text-xl font-bold mb-4 luxury-serif">Recent Workouts</h3>
-      <div id="recent-workouts" class="space-y-3"></div>
-    </div>
-  </section>
-
-  <!-- PROFILE -->
-  <section id="section-profile" class="section">
-    <div class="max-w-3xl mx-auto px-6 py-12">
-      <h2 class="text-3xl md:text-4xl font-bold mb-10 luxury-display">Your Profile</h2>
-      <div class="bg-zinc-900 rounded-3xl p-8 border border-zinc-800">
-        <div class="flex items-center gap-6 mb-8">
-          <div class="w-20 h-20 bg-orange-500 rounded-full flex items-center justify-center text-3xl font-bold text-black" id="profile-avatar">?</div>
-          <div>
-            <h3 class="text-2xl font-bold luxury-serif" id="profile-name">Guest</h3>
-            <p class="text-gray-400" id="profile-email">Not logged in</p>
-          </div>
+      <div class="grid md:grid-cols-2 gap-8">
+        <div class="bg-zinc-900 rounded-3xl p-6 border border-zinc-800">
+          <h3 class="text-xl font-bold mb-4 luxury-serif">Weekly Volume</h3>
+          <canvas id="volumeChart" height="200"></canvas>
         </div>
-        <div class="grid grid-cols-2 gap-6 text-center">
-          <div class="bg-zinc-800 rounded-2xl p-5">
-            <p class="text-2xl font-bold text-orange-500" id="profile-streak">0</p>
-            <p class="text-sm text-gray-400">Day Streak</p>
-          </div>
-          <div class="bg-zinc-800 rounded-2xl p-5">
-            <p class="text-2xl font-bold text-orange-500" id="profile-volume">0 kg</p>
-            <p class="text-sm text-gray-400">Total Volume</p>
-          </div>
-        </div>
-        <div class="mt-8">
-          <h4 class="font-semibold mb-3">Personal Records</h4>
-          <div id="profile-prs" class="space-y-2 text-sm text-gray-300"></div>
-        </div>
-        <div class="mt-8 pt-6 border-t border-zinc-700">
-          <button onclick="openModal('login-modal')" class="border border-zinc-600 px-8 py-3 rounded-2xl">Login</button>
+        <div class="bg-zinc-900 rounded-3xl p-6 border border-zinc-800">
+          <h3 class="text-xl font-bold mb-4 luxury-serif">Recent Workouts</h3>
+          <div id="recent-workouts" class="space-y-3 max-h-64 overflow-y-auto"></div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </div>
 
-  <!-- Footer -->
-  <footer class="bg-black py-12 border-t border-zinc-800 mt-auto">
-    <div class="max-w-7xl mx-auto px-6 text-center text-sm text-gray-500">
-      <div class="flex items-center justify-center gap-3 mb-4">
-        <i class="fa-solid fa-dumbbell text-2xl text-orange-500"></i>
-        <span class="text-xl font-bold luxury-script text-white">FitForge</span>
+  <!-- ==================== PROFILE SECTION ==================== -->
+  <div id="section-profile" class="section">
+    <section class="max-w-3xl mx-auto px-6 py-16">
+      <h2 class="text-3xl font-bold mb-10 luxury-display">Your Profile</h2>
+      
+      <div id="profile-logged-out" class="bg-zinc-900 rounded-3xl p-10 text-center border border-zinc-800">
+        <i class="fa-solid fa-user-lock text-5xl text-orange-500 mb-6"></i>
+        <p class="text-xl mb-6">Log in or create an account to save your progress.</p>
+        <button onclick="openModal('join-modal')" class="bg-orange-500 text-black px-8 py-3 rounded-2xl font-semibold mr-3">Join Free</button>
+        <button onclick="openModal('login-modal')" class="border border-zinc-600 px-8 py-3 rounded-2xl">Login</button>
       </div>
-      <p>© 2026 FitForge. All rights reserved. | Privacy Policy | Terms of Service</p>
-    </div>
-  </footer>
+
+      <div id="profile-logged-in" style="display:none;">
+        <div class="bg-zinc-900 rounded-3xl p-8 border border-zinc-800 mb-8">
+          <div class="flex items-center gap-6 mb-8">
+            <div class="w-20 h-20 rounded-full bg-orange-500 flex items-center justify-center text-3xl font-bold text-black" id="profile-avatar">U</div>
+            <div>
+              <h3 class="text-2xl font-bold luxury-serif" id="profile-name">User</h3>
+              <p class="text-gray-400" id="profile-email">email@example.com</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-4 text-center">
+            <div>
+              <p class="text-2xl font-bold text-orange-500" id="profile-streak">0</p>
+              <p class="text-sm text-gray-400">Streak</p>
+            </div>
+            <div>
+              <p class="text-2xl font-bold text-orange-500" id="profile-volume">0</p>
+              <p class="text-sm text-gray-400">Total kg</p>
+            </div>
+            <div>
+              <p class="text-2xl font-bold text-orange-500" id="profile-prs">0</p>
+              <p class="text-sm text-gray-400">PRs</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-zinc-900 rounded-3xl p-6 border border-zinc-800">
+          <h3 class="text-xl font-bold mb-4 luxury-serif">Personal Records</h3>
+          <div id="pr-list" class="space-y-3"></div>
+        </div>
+      </div>
+    </section>
+  </div>
 
   <!-- ==================== MODALS ==================== -->
-
-  <!-- Workout Detail Modal -->
-  <div id="workout-modal" class="hidden fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4">
-    <div class="bg-zinc-900 rounded-3xl max-w-lg w-full p-8 border border-zinc-700">
-      <h2 id="modal-title" class="text-2xl font-bold mb-3 luxury-display"></h2>
-      <p id="modal-desc" class="text-gray-400 mb-6"></p>
-      <div class="space-y-3 mb-8">
-        <div class="flex justify-between"><span class="text-gray-400">Duration</span><span id="modal-duration" class="font-semibold"></span></div>
-        <div class="flex justify-between"><span class="text-gray-400">Level</span><span id="modal-level" class="font-semibold"></span></div>
-      </div>
-      <button onclick="startWorkout()" class="w-full bg-orange-500 text-black py-4 rounded-2xl font-semibold">Start Workout Now</button>
-      <button onclick="closeModal('workout-modal')" class="w-full mt-3 text-gray-400">Close</button>
-    </div>
-  </div>
 
   <!-- Join Modal -->
   <div id="join-modal" class="hidden fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4">
@@ -351,11 +318,11 @@
   </div>
 
   <!-- Log Workout Modal -->
-  <div id="log-workout-modal" class="hidden fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4">
-    <div class="bg-zinc-900 rounded-3xl p-8 max-w-md w-full border border-zinc-700 max-h-[90vh] overflow-y-auto">
+  <div id="log-workout-modal" class="hidden fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-zinc-900 rounded-3xl p-8 max-w-lg w-full border border-zinc-700 my-8">
       <h2 class="text-2xl font-bold mb-6 luxury-display">Log Workout</h2>
-      <input id="log-exercise" type="text" placeholder="Exercise (e.g. Bench Press)" class="w-full bg-zinc-800 border border-zinc-700 rounded-2xl px-5 py-3 mb-3">
-      <div class="grid grid-cols-3 gap-3 mb-3">
+      <input id="log-exercise" type="text" placeholder="Exercise name (e.g. Bench Press)" class="w-full bg-zinc-800 border border-zinc-700 rounded-2xl px-5 py-4 mb-4">
+      <div class="grid grid-cols-3 gap-3 mb-4">
         <input id="log-sets" type="number" placeholder="Sets" min="1" class="bg-zinc-800 border border-zinc-700 rounded-2xl px-4 py-3">
         <input id="log-reps" type="number" placeholder="Reps" min="1" class="bg-zinc-800 border border-zinc-700 rounded-2xl px-4 py-3">
         <input id="log-weight" type="number" placeholder="Weight (kg)" min="0" step="0.5" class="bg-zinc-800 border border-zinc-700 rounded-2xl px-4 py-3">
@@ -366,30 +333,55 @@
     </div>
   </div>
 
+  <!-- Workout Detail Modal -->
+  <div id="workout-modal" class="hidden fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4">
+    <div class="bg-zinc-900 rounded-3xl max-w-lg w-full p-8 border border-zinc-700">
+      <h2 id="modal-title" class="text-2xl font-bold mb-3 luxury-display"></h2>
+      <p id="modal-desc" class="text-gray-400 mb-6"></p>
+      <div class="space-y-3 mb-8">
+        <div class="flex justify-between"><span class="text-gray-400">Duration</span><span id="modal-duration" class="font-semibold"></span></div>
+        <div class="flex justify-between"><span class="text-gray-400">Level</span><span id="modal-level" class="font-semibold"></span></div>
+      </div>
+      <button onclick="startWorkout()" class="w-full bg-orange-500 text-black py-4 rounded-2xl font-semibold">Start Workout</button>
+      <button onclick="closeModal('workout-modal')" class="w-full mt-3 text-gray-400">Close</button>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast"></div>
+
+  <!-- Footer -->
+  <footer class="bg-black py-12 border-t border-zinc-800 mt-10">
+    <div class="max-w-7xl mx-auto px-6 text-center text-sm text-gray-500">
+      <div class="flex items-center justify-center gap-3 mb-4">
+        <i class="fa-solid fa-dumbbell text-2xl text-orange-500"></i>
+        <span class="text-xl font-bold luxury-script text-white">FitForge</span>
+      </div>
+      <p>© 2026 FitForge. All rights reserved. | Built with ❤️ for the grind</p>
+    </div>
+  </footer>
+
 <script>
-// ==================== DATA ====================
+// ==================== DATA & STATE ====================
 const workouts = [
-  {id:1, name:"Upper Body Blast", duration:"45 min", level:"Intermediate", desc:"Build strength in chest, shoulders and arms", img:"https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600"},
-  {id:2, name:"HIIT Cardio Burn", duration:"30 min", level:"Advanced", desc:"Torch calories and improve endurance", img:"https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=600"},
-  {id:3, name:"Leg Day Destroyer", duration:"60 min", level:"Intermediate", desc:"Heavy squats, lunges and deadlifts", img:"https://images.unsplash.com/photo-1434608519344-49d77a699e1d?w=600"},
-  {id:4, name:"Core Crusher", duration:"25 min", level:"Beginner", desc:"Abs, obliques and lower back focus", img:"https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=600"},
-  {id:5, name:"Full Body Power", duration:"50 min", level:"Advanced", desc:"Compound lifts for total strength", img:"https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600"},
-  {id:6, name:"Mobility Flow", duration:"35 min", level:"Beginner", desc:"Improve flexibility and joint health", img:"https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=600"}
+  {id:1, name:"Upper Body Blast", duration:"45 min", level:"Intermediate", desc:"Build strength in chest, shoulders and arms with progressive overload.", img:"https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600"},
+  {id:2, name:"HIIT Cardio Burn", duration:"30 min", level:"Advanced", desc:"Torch calories and improve cardiovascular endurance.", img:"https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=600"},
+  {id:3, name:"Leg Day Destroyer", duration:"60 min", level:"Intermediate", desc:"Heavy squats, lunges, Romanian deadlifts and calf work.", img:"https://images.unsplash.com/photo-1434608519344-49d77c546e25?w=600"},
+  {id:4, name:"Core Crusher", duration:"25 min", level:"Beginner", desc:"Targeted abs, obliques and lower back stability.", img:"https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=600"},
+  {id:5, name:"Push Day Power", duration:"50 min", level:"Advanced", desc:"Bench, overhead press, dips and triceps isolation.", img:"https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=600"},
+  {id:6, name:"Pull Day Strength", duration:"50 min", level:"Intermediate", desc:"Deadlifts, rows, pull-ups and biceps work.", img:"https://images.unsplash.com/photo-1605296867304-46d5465a13f1?w=600"}
 ];
 
 const coaches = [
   {name:"Marcus Rivera", specialty:"Strength Coach", img:"https://images.unsplash.com/photo-1568602471122-7832951cc4c5?w=300"},
   {name:"Aisha Khan", specialty:"Yoga & Mobility", img:"https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=300"},
-  {name:"Liam Chen", specialty:"CrossFit", img:"https://images.unsplash.com/photo-1583454110551-21d2ff2e2f9f?w=300"}
+  {name:"Liam Chen", specialty:"CrossFit", img:"https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300"}
 ];
 
 const programs = [
-  {id:1, name:"Strength Builder", weeks:8, desc:"Build serious muscle and power with progressive overload.", level:"Intermediate"},
-  {id:2, name:"Fat Loss Protocol", weeks:6, desc:"High intensity + nutrition guidance for rapid results.", level:"All Levels"},
-  {id:3, name:"Beginner Foundations", weeks:4, desc:"Master the basics and build a consistent habit.", level:"Beginner"},
-  {id:4, name:"Athletic Performance", weeks:10, desc:"Speed, power and conditioning for sports.", level:"Advanced"},
-  {id:5, name:"Mobility Mastery", weeks:5, desc:"Unlock better movement and reduce injury risk.", level:"All Levels"},
-  {id:6, name:"Hypertrophy Focus", weeks:8, desc:"Maximize muscle growth with volume and intensity.", level:"Intermediate"}
+  {id:1, name:"Strength Builder", weeks:8, desc:"Build serious muscle and power with progressive overload.", color:"orange"},
+  {id:2, name:"Fat Loss Accelerator", weeks:6, desc:"High-intensity circuits + metabolic conditioning.", color:"red"},
+  {id:3, name:"Mobility Master", weeks:4, desc:"Improve flexibility, joint health and recovery.", color:"blue"}
 ];
 
 let currentUser = null;
@@ -430,23 +422,24 @@ function handleSignup() {
   const name = document.getElementById('join-name').value.trim();
   const email = document.getElementById('join-email').value.trim().toLowerCase();
   const password = document.getElementById('join-password').value;
+
   if (!name || !email || !password) {
     showToast('Please fill all fields');
     return;
   }
   const users = getUsers();
   if (users[email]) {
-    showToast('Email already registered');
+    showToast('Email already registered. Please login.');
     return;
   }
-  users[email] = { name, email, password, created: Date.now() };
+  users[email] = { name, email, password, createdAt: Date.now() };
   saveUsers(users);
   currentUser = { name, email };
   localStorage.setItem('fitforge_session', JSON.stringify(currentUser));
-  updateAuthUI();
   closeModal('join-modal');
-  showToast('Welcome to FitForge, ' + name + '!');
-  showSection('progress');
+  updateAuthUI();
+  showToast(`Welcome to FitForge, ${name}! 🔥`);
+  showSection('profile');
 }
 
 function handleLogin() {
@@ -459,9 +452,9 @@ function handleLogin() {
   }
   currentUser = { name: users[email].name, email };
   localStorage.setItem('fitforge_session', JSON.stringify(currentUser));
-  updateAuthUI();
   closeModal('login-modal');
-  showToast('Welcome back, ' + currentUser.name + '!');
+  updateAuthUI();
+  showToast(`Welcome back, ${currentUser.name}!`);
   showSection('progress');
 }
 
@@ -476,27 +469,37 @@ function logout() {
 function updateAuthUI() {
   const authBtns = document.getElementById('auth-buttons');
   const userMenu = document.getElementById('user-menu');
-  const sidebarAuth = document.getElementById('sidebar-auth');
-  const sidebarUser = document.getElementById('sidebar-user');
+  const mobileAuth = document.getElementById('mobile-auth');
+  const mobileUser = document.getElementById('mobile-user');
+
   if (currentUser) {
     authBtns.style.display = 'none';
     userMenu.style.display = 'flex';
     document.getElementById('nav-username').textContent = currentUser.name;
-    sidebarAuth.style.display = 'none';
-    sidebarUser.style.display = 'block';
-    document.getElementById('sidebar-username').textContent = currentUser.name;
+    mobileAuth.style.display = 'none';
+    mobileUser.style.display = 'block';
+    document.getElementById('mobile-username').textContent = currentUser.name;
+    
+    document.getElementById('profile-logged-out').style.display = 'none';
+    document.getElementById('profile-logged-in').style.display = 'block';
+    document.getElementById('profile-name').textContent = currentUser.name;
+    document.getElementById('profile-email').textContent = currentUser.email;
+    document.getElementById('profile-avatar').textContent = currentUser.name.charAt(0).toUpperCase();
   } else {
     authBtns.style.display = 'flex';
     userMenu.style.display = 'none';
-    sidebarAuth.style.display = 'block';
-    sidebarUser.style.display = 'none';
+    mobileAuth.style.display = 'block';
+    mobileUser.style.display = 'none';
+    document.getElementById('profile-logged-out').style.display = 'block';
+    document.getElementById('profile-logged-in').style.display = 'none';
   }
+  refreshStats();
 }
 
-// ==================== WORKOUT LOG ====================
+// ==================== WORKOUT LOGGING ====================
 function saveWorkoutLog() {
   if (!currentUser) {
-    showToast('Please login first');
+    showToast('Please login to log workouts');
     openModal('login-modal');
     return;
   }
@@ -505,44 +508,51 @@ function saveWorkoutLog() {
   const reps = parseInt(document.getElementById('log-reps').value) || 0;
   const weight = parseFloat(document.getElementById('log-weight').value) || 0;
   const notes = document.getElementById('log-notes').value.trim();
+
   if (!exercise || sets < 1 || reps < 1) {
-    showToast('Enter exercise, sets and reps');
+    showToast('Please enter exercise, sets and reps');
     return;
   }
+
   const logs = getLogs();
-  const entry = {
+  const volume = sets * reps * weight;
+  logs.unshift({
     id: Date.now(),
     exercise,
     sets,
     reps,
     weight,
+    volume,
     notes,
-    volume: sets * reps * weight,
     date: new Date().toISOString()
-  };
-  logs.unshift(entry);
+  });
   saveLogs(logs);
   closeModal('log-workout-modal');
-  // clear form
+  
+  // Clear form
   document.getElementById('log-exercise').value = '';
   document.getElementById('log-sets').value = '';
   document.getElementById('log-reps').value = '';
   document.getElementById('log-weight').value = '';
   document.getElementById('log-notes').value = '';
-  showToast('Workout logged! +' + entry.volume + ' kg volume');
+
+  showToast(`Logged ${exercise} • ${sets}×${reps} @ ${weight}kg`);
   refreshStats();
-  renderRecentWorkouts();
+  if (document.getElementById('section-progress').classList.contains('active')) {
+    renderRecentWorkouts();
+    updateChart();
+  }
 }
 
-// ==================== STATS & CHART ====================
+// ==================== STATS & CHARTS ====================
 function refreshStats() {
   const logs = getLogs();
   const totalVolume = logs.reduce((s, l) => s + (l.volume || 0), 0);
   const workoutCount = logs.length;
-
-  // Streak calculation (simple consecutive days)
+  
+  // Simple streak calculation (consecutive days with logs)
   let streak = 0;
-  if (logs.length) {
+  if (logs.length > 0) {
     const days = [...new Set(logs.map(l => l.date.slice(0,10)))].sort().reverse();
     const today = new Date().toISOString().slice(0,10);
     let check = today;
@@ -556,10 +566,12 @@ function refreshStats() {
     }
   }
 
-  // PRs: max weight per exercise
+  // PRs: unique exercises with highest weight
   const prMap = {};
   logs.forEach(l => {
-    if (!prMap[l.exercise] || l.weight > prMap[l.exercise]) prMap[l.exercise] = l.weight;
+    if (!prMap[l.exercise] || l.weight > prMap[l.exercise]) {
+      prMap[l.exercise] = l.weight;
+    }
   });
   const prCount = Object.keys(prMap).length;
 
@@ -568,76 +580,69 @@ function refreshStats() {
   document.getElementById('stat-workouts').textContent = workoutCount;
   document.getElementById('stat-prs').textContent = prCount;
 
-  // Profile
   if (currentUser) {
-    document.getElementById('profile-name').textContent = currentUser.name;
-    document.getElementById('profile-email').textContent = currentUser.email;
-    document.getElementById('profile-avatar').textContent = currentUser.name.charAt(0).toUpperCase();
     document.getElementById('profile-streak').textContent = streak;
-    document.getElementById('profile-volume').textContent = Math.round(totalVolume) + ' kg';
-    const prHtml = Object.entries(prMap).map(([ex, w]) => 
-      `<div class="flex justify-between bg-zinc-800 rounded-xl px-4 py-2"><span>${ex}</span><span class="text-orange-400">${w} kg</span></div>`
-    ).join('') || '<p class="text-gray-500">No PRs yet. Log some heavy sets!</p>';
-    document.getElementById('profile-prs').innerHTML = prHtml;
-  } else {
-    document.getElementById('profile-name').textContent = 'Guest';
-    document.getElementById('profile-email').textContent = 'Not logged in';
-    document.getElementById('profile-avatar').textContent = '?';
-    document.getElementById('profile-streak').textContent = '0';
-    document.getElementById('profile-volume').textContent = '0 kg';
-    document.getElementById('profile-prs').innerHTML = '<p class="text-gray-500">Login to track PRs</p>';
+    document.getElementById('profile-volume').textContent = Math.round(totalVolume);
+    document.getElementById('profile-prs').textContent = prCount;
+    
+    const prList = document.getElementById('pr-list');
+    if (prCount === 0) {
+      prList.innerHTML = '<p class="text-gray-500">No PRs yet. Log some lifts!</p>';
+    } else {
+      prList.innerHTML = Object.entries(prMap)
+        .sort((a,b) => b[1] - a[1])
+        .map(([ex, w]) => `
+          <div class="flex justify-between items-center bg-zinc-800 rounded-xl px-4 py-3">
+            <span>${ex}</span>
+            <span class="text-orange-500 font-bold">${w} kg</span>
+          </div>
+        `).join('');
+    }
   }
 }
 
 function renderRecentWorkouts() {
   const logs = getLogs().slice(0, 8);
   const container = document.getElementById('recent-workouts');
-  if (!logs.length) {
-    container.innerHTML = '<p class="text-gray-500">No workouts logged yet. Hit that Log button!</p>';
+  if (logs.length === 0) {
+    container.innerHTML = '<p class="text-gray-500">No workouts logged yet.</p>';
     return;
   }
   container.innerHTML = logs.map(l => `
-    <div class="bg-zinc-900 rounded-2xl p-4 flex justify-between items-center border border-zinc-800">
+    <div class="bg-zinc-800 rounded-xl px-4 py-3 flex justify-between items-center">
       <div>
         <p class="font-medium">${l.exercise}</p>
-        <p class="text-sm text-gray-400">${l.sets} × ${l.reps} @ ${l.weight} kg ${l.notes ? '• ' + l.notes : ''}</p>
+        <p class="text-xs text-gray-400">${l.sets}×${l.reps} @ ${l.weight}kg • ${new Date(l.date).toLocaleDateString()}</p>
       </div>
-      <div class="text-right text-sm text-gray-500">
-        <p>${new Date(l.date).toLocaleDateString()}</p>
-        <p class="text-orange-400">${l.volume} kg</p>
-      </div>
+      <span class="text-orange-500 text-sm font-semibold">${Math.round(l.volume)} kg</span>
     </div>
   `).join('');
 }
 
 function updateChart() {
   const logs = getLogs();
-  const last7 = [];
+  // Last 7 days volume
+  const days = [];
+  const volumes = [];
   for (let i = 6; i >= 0; i--) {
     const d = new Date();
     d.setDate(d.getDate() - i);
-    last7.push(d.toISOString().slice(0,10));
+    const key = d.toISOString().slice(0,10);
+    days.push(d.toLocaleDateString('en', {weekday:'short'}));
+    const dayVol = logs.filter(l => l.date.startsWith(key)).reduce((s,l) => s + (l.volume||0), 0);
+    volumes.push(Math.round(dayVol));
   }
-  const volumes = last7.map(day => 
-    logs.filter(l => l.date.startsWith(day)).reduce((s, l) => s + (l.volume || 0), 0)
-  );
-  const labels = last7.map(d => {
-    const dt = new Date(d);
-    return dt.toLocaleDateString('en', { weekday: 'short' });
-  });
 
   const ctx = document.getElementById('volumeChart');
   if (volumeChart) volumeChart.destroy();
   volumeChart = new Chart(ctx, {
     type: 'bar',
     data: {
-      labels,
+      labels: days,
       datasets: [{
         label: 'Volume (kg)',
         data: volumes,
-        backgroundColor: 'rgba(249, 115, 22, 0.7)',
-        borderColor: '#f97316',
-        borderWidth: 1,
+        backgroundColor: '#f97316',
         borderRadius: 8
       }]
     },
@@ -652,17 +657,93 @@ function updateChart() {
   });
 }
 
+// ==================== COMMUNITY ====================
+function addCommunityPost() {
+  if (!currentUser) {
+    showToast('Please login to post');
+    openModal('login-modal');
+    return;
+  }
+  const content = document.getElementById('new-post-content').value.trim();
+  if (!content) {
+    showToast('Write something first');
+    return;
+  }
+  const posts = getPosts();
+  posts.unshift({
+    id: Date.now(),
+    user: '@' + currentUser.name.toLowerCase().replace(/\s+/g,'_'),
+    content,
+    likes: 0,
+    likedBy: [],
+    date: new Date().toISOString()
+  });
+  savePosts(posts);
+  document.getElementById('new-post-content').value = '';
+  renderCommunity();
+  showToast('Posted!');
+}
+
+function toggleLike(id) {
+  if (!currentUser) {
+    showToast('Login to like posts');
+    return;
+  }
+  const posts = getPosts();
+  const post = posts.find(p => p.id === id);
+  if (!post) return;
+  const idx = post.likedBy.indexOf(currentUser.email);
+  if (idx >= 0) {
+    post.likedBy.splice(idx, 1);
+    post.likes--;
+  } else {
+    post.likedBy.push(currentUser.email);
+    post.likes++;
+  }
+  savePosts(posts);
+  renderCommunity();
+}
+
+function renderCommunity() {
+  let posts = getPosts();
+  // Seed some demo posts if empty
+  if (posts.length === 0) {
+    posts = [
+      {id:1, user:"@sarah_lifts", content:"Just hit a new PR on deadlifts! 💪 140kg × 5", likes:234, likedBy:[], date:new Date().toISOString()},
+      {id:2, user:"@mike_forge", content:"Anyone joining the 5AM club tomorrow?", likes:89, likedBy:[], date:new Date().toISOString()},
+      {id:3, user:"@aisha_yoga", content:"Morning mobility flow done. Feeling unlocked 🔓", likes:156, likedBy:[], date:new Date().toISOString()}
+    ];
+    savePosts(posts);
+  }
+  const container = document.getElementById('community-feed');
+  container.innerHTML = posts.map(post => {
+    const liked = currentUser && post.likedBy.includes(currentUser.email);
+    return `
+      <div class="bg-zinc-900 rounded-3xl p-6 border border-zinc-800 animate-fade-in">
+        <p class="font-medium text-orange-400">${post.user}</p>
+        <p class="mt-3 text-gray-200">${post.content}</p>
+        <div class="flex items-center gap-4 mt-5 text-sm">
+          <button onclick="toggleLike(${post.id})" class="flex items-center gap-2 ${liked ? 'text-orange-500' : 'text-gray-400'} hover:text-orange-500">
+            <i class="fa-${liked ? 'solid' : 'regular'} fa-heart"></i> ${post.likes}
+          </button>
+          <span class="text-gray-500 text-xs">${new Date(post.date).toLocaleDateString()}</span>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
 // ==================== PROGRAMS ====================
 function renderPrograms() {
   const saved = getSavedPrograms();
-  document.getElementById('programs-grid').innerHTML = programs.map(p => {
+  const container = document.getElementById('programs-grid');
+  container.innerHTML = programs.map(p => {
     const isSaved = saved.includes(p.id);
     return `
-      <div class="bg-zinc-900 rounded-3xl p-6 border border-zinc-800 hover:border-orange-500/40 transition">
+      <div class="bg-zinc-900 rounded-3xl p-8 border border-zinc-800 hover:border-orange-500/50 transition">
         <span class="bg-orange-500 text-black px-3 py-1 rounded-full text-xs font-semibold">${p.weeks} Weeks</span>
-        <h3 class="text-xl font-bold mt-4 luxury-serif">${p.name}</h3>
-        <p class="text-gray-400 text-sm mt-2">${p.desc}</p>
-        <p class="text-orange-400 text-sm mt-3">${p.level}</p>
+        <h3 class="text-xl font-bold mt-5 luxury-serif">${p.name}</h3>
+        <p class="text-gray-400 mt-2 text-sm">${p.desc}</p>
         <button onclick="toggleProgram(${p.id})" class="mt-6 w-full py-3 rounded-2xl font-semibold ${isSaved ? 'bg-zinc-700 text-white' : 'bg-white text-black'}">
           ${isSaved ? '✓ Saved' : 'Start Program'}
         </button>
@@ -683,114 +764,50 @@ function toggleProgram(id) {
     showToast('Program removed');
   } else {
     saved.push(id);
-    showToast('Program saved!');
+    showToast('Program saved! Check your profile.');
   }
   saveSavedPrograms(saved);
   renderPrograms();
-}
-
-// ==================== COMMUNITY ====================
-function renderCommunity() {
-  let posts = getPosts();
-  if (!posts.length) {
-    // seed some demo posts
-    posts = [
-      {id:1, user:'@sarah_lifts', content:'Just hit a new PR on deadlifts! 💪', likes:234, liked:false, date:Date.now()-86400000},
-      {id:2, user:'@mike_forge', content:'Anyone joining the 5AM club tomorrow?', likes:89, liked:false, date:Date.now()-172800000},
-      {id:3, user:'@coach_marcus', content:'Consistency beats intensity. Show up every day.', likes:412, liked:false, date:Date.now()-259200000}
-    ];
-    savePosts(posts);
-  }
-  document.getElementById('community-feed').innerHTML = posts.map(p => `
-    <div class="bg-zinc-900 rounded-3xl p-5 border border-zinc-800">
-      <p class="font-medium text-orange-400">${p.user}</p>
-      <p class="mt-2">${p.content}</p>
-      <div class="flex items-center gap-4 mt-4 text-sm text-gray-400">
-        <button onclick="toggleLike(${p.id})" class="flex items-center gap-1.5 hover:text-orange-500">
-          <i class="fa-${p.liked ? 'solid' : 'regular'} fa-heart ${p.liked ? 'text-orange-500' : ''}"></i> ${p.likes}
-        </button>
-        <span>${new Date(p.date).toLocaleDateString()}</span>
-      </div>
-    </div>
-  `).join('');
-}
-
-function addPost() {
-  if (!currentUser) {
-    showToast('Login to post');
-    openModal('login-modal');
-    return;
-  }
-  const content = document.getElementById('new-post').value.trim();
-  if (!content) return;
-  const posts = getPosts();
-  posts.unshift({
-    id: Date.now(),
-    user: '@' + currentUser.name.toLowerCase().replace(/\s+/g, '_'),
-    content,
-    likes: 0,
-    liked: false,
-    date: Date.now()
-  });
-  savePosts(posts);
-  document.getElementById('new-post').value = '';
-  renderCommunity();
-  showToast('Posted!');
-}
-
-function toggleLike(id) {
-  const posts = getPosts();
-  const post = posts.find(p => p.id === id);
-  if (!post) return;
-  if (post.liked) {
-    post.likes--;
-    post.liked = false;
-  } else {
-    post.likes++;
-    post.liked = true;
-  }
-  savePosts(posts);
-  renderCommunity();
 }
 
 // ==================== AI GENERATOR (DEMO) ====================
 function generateAIWorkout() {
   const goal = document.getElementById('ai-goal').value;
   const level = document.getElementById('ai-level').value;
-  const equipment = document.getElementById('ai-equipment').value;
+  const equip = document.getElementById('ai-equipment').value;
 
   const plans = {
     strength: {
-      beginner: ['Goblet Squats 3x10', 'Push-ups 3x8', 'Dumbbell Rows 3x10', 'Plank 3x30s'],
-      intermediate: ['Back Squats 4x6', 'Bench Press 4x6', 'Barbell Rows 4x8', 'Overhead Press 3x8'],
-      advanced: ['Deadlifts 5x5', 'Bench Press 5x5', 'Weighted Pull-ups 4x6', 'Front Squats 4x6']
-    },
-    hypertrophy: {
-      beginner: ['Dumbbell Bench 3x12', 'Lat Pulldown 3x12', 'Leg Press 3x15', 'Lateral Raises 3x15'],
-      intermediate: ['Incline Bench 4x10', 'Pull-ups 4x8', 'Romanian Deadlift 4x10', 'Cable Flyes 3x12'],
-      advanced: ['Close-grip Bench 4x8', 'Weighted Chin-ups 4x8', 'Hack Squats 4x10', 'Face Pulls 4x15']
+      beginner: ["Goblet Squats 3×10", "Push-ups 3×8", "Dumbbell Rows 3×10", "Plank 3×30s"],
+      intermediate: ["Barbell Squats 4×6", "Bench Press 4×6", "Pendlay Rows 4×8", "Overhead Press 3×8"],
+      advanced: ["Back Squats 5×5", "Weighted Pull-ups 4×6", "Romanian Deadlifts 4×6", "Dips 3×10"]
     },
     fatloss: {
-      beginner: ['Bodyweight Squats 3x15', 'Mountain Climbers 3x30s', 'Push-ups 3x10', 'Jumping Jacks 3x40s'],
-      intermediate: ['Kettlebell Swings 4x15', 'Burpees 4x10', 'Thrusters 3x12', 'Battle Ropes 3x30s'],
-      advanced: ['Clean & Press 5x8', 'Box Jumps 4x10', 'Man Makers 4x8', 'Sled Push 4 rounds']
+      beginner: ["Jumping Jacks 3×30s", "Bodyweight Squats 3×15", "Mountain Climbers 3×20", "Walking Lunges 3×10/leg"],
+      intermediate: ["Burpees 4×12", "Kettlebell Swings 4×15", "Box Jumps 3×10", "Battle Ropes 3×30s"],
+      advanced: ["Assault Bike 5×30s", "Thrusters 4×12", "Tuck Jumps 4×10", "Farmer Carries 4×40m"]
     },
     endurance: {
-      beginner: ['Jog in place 5 min', 'Bodyweight Circuits 3 rounds', 'Jump Rope 3x1 min', 'Walking Lunges 3x20'],
-      intermediate: ['Rowing Machine 15 min', 'Circuit Training 4 rounds', 'Assault Bike 5x1 min', 'Farmer Walks'],
-      advanced: ['HIIT Intervals 20 min', 'Complex Training', 'Prowler Work', 'Long Steady State Cardio']
+      beginner: ["Brisk Walk 20 min", "Bodyweight Circuit 3 rounds", "Light Jog Intervals"],
+      intermediate: ["Run 5k", "Rowing Intervals 8×500m", "Circuit Training 4 rounds"],
+      advanced: ["Tempo Run 8k", "HIIT 10 rounds", "Long Zone 2 Cardio 60 min"]
+    },
+    mobility: {
+      beginner: ["Cat-Cow 10 reps", "World's Greatest Stretch", "Hip 90/90", "Shoulder CARs"],
+      intermediate: ["Deep Squat Hold 2 min", "Thoracic Openers", "Hamstring Floss", "Wrist Mobility Flow"],
+      advanced: ["Full Mobility Flow 25 min", "Loaded Stretching", "PNF Techniques"]
     }
   };
 
-  const exercises = plans[goal]?.[level] || plans.strength.intermediate;
-  const equipNote = equipment === 'bodyweight' ? ' (bodyweight variations)' : equipment === 'home' ? ' (dumbbell/home friendly)' : '';
+  const exercises = plans[goal]?.[level] || ["Custom plan coming soon"];
+  const equipNote = equip === 'home' ? ' (bodyweight focused)' : equip === 'dumbbells' ? ' (dumbbell variations)' : '';
 
   const result = document.getElementById('ai-result');
   result.classList.remove('hidden');
   result.innerHTML = `
-    <h4 class="font-bold text-lg mb-3 text-orange-400">Your ${level} ${goal} plan${equipNote}</h4>
+    <h4 class="font-bold text-orange-500 mb-3">Your ${level} ${goal} plan${equipNote}</h4>
     <ul class="space-y-2">
-      ${exercises.map((e,i) => `<li class="flex items-center gap-3"><span class="text-orange-500 font-bold">${i+1}.</span> ${e}</li>`).join('')}
+      ${exercises.map(e => `<li class="flex items-center gap-2"><i class="fa-solid fa-check text-orange-500"></i> ${e}</li>`).join('')}
     </ul>
     <p class="text-xs text-gray-500 mt-4">Demo generator — connect a real AI backend (OpenAI/Groq) for personalized plans.</p>
   `;
